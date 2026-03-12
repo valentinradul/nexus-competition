@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus — Strategic Positioning</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background 0.3s}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#252c48;border-radius:3px}
+.dot:hover{filter:brightness(1.2);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const TH={
+  dark:{bg:"#0a0d17",surface:"#111628",surfaceAlt:"#171d34",border:"#252c48",nexus:"#10b981",text:"#e8ecf4",muted:"#7c86a2",dim:"#3d4562",blue:"#3b82f6",purple:"#8b5cf6",orange:"#f97316",cyan:"#06b6d4",pink:"#ec4899",yellow:"#ca8a04",red:"#ef4444",teal:"#14b8a6",lime:"#84cc16",violet:"#a78bfa",rose:"#fb7185",btnText:"#0a0d17",gradEnd:"#6ee7b7"},
+  light:{bg:"#f5f7fb",surface:"#ffffff",surfaceAlt:"#f0f2f7",border:"#dde1ec",nexus:"#059669",text:"#1e293b",muted:"#64748b",dim:"#c7cfdd",blue:"#2563eb",purple:"#7c3aed",orange:"#ea580c",cyan:"#0891b2",pink:"#db2777",yellow:"#a16207",red:"#dc2626",teal:"#0d9488",lime:"#4d7c0f",violet:"#6d28d9",rose:"#e11d48",btnText:"#ffffff",gradEnd:"#34d399"},
+};
+
+const ecosystem=[
+  ["Data & Attribution","blue",[["Triple Whale","Attribution + dashboard","blue"],["Northbeam","MTA + MMM","purple"],["Prescient AI","MMM + forecasting","violet"],["Lifesight","Causal attribution","lime"]],"Ingests their attribution data as signal. Adds True Profit layer (Revenue minus COGS, shipping, returns, ad spend, platform fees) + CLV weighting via Reveal RFM segments they can't provide."],
+  ["Creative Production","orange",[["Smartly.io","Enterprise creative automation","orange"],["Omneky","AI ad generation","cyan"],["Hunch","Dynamic catalog ads","yellow"],["AdCreative.ai","AI banner/video gen","red"]],"Generates data-informed creative briefs FROM customer intelligence (NPS, reviews, RFM segments, competitor gaps). Can push briefs to these tools OR use its own built-in generation."],
+  ["Creative Analytics","teal",[["Motion","Visual performance reporting","teal"],["Foreplay","Ad library + swipe files","pink"],["Atria","Creative intelligence","rose"],["GoMarble","AI ad analysis agent","pink"]],"Adds creative lifecycle scoring (monthly churn, age mix, hit rate, Creative Health Score) that none provide. Turns their analytics into experiment hypotheses with pre-filled briefs."],
+  ["CRO & On-Site Testing","lime",[["Explore (built-in)","A/B tests, overlays, surveys","nexus"],["VWO / Optimizely","Visual A/B testing","lime"]],"Explore operates via MCP as the native execution engine. Nexus controls it without users opening Explore directly. External CRO tools feed test results back."],
+  ["Customer Data & Sentiment","violet",[["Reveal (built-in)","RFM + CLV + profitability","nexus"],["Klaviyo","Email/SMS + segments","violet"],["Gorgias / Zendesk","Support tickets","violet"],["Yotpo / Trustpilot","Reviews + ratings","violet"]],"Reveal is the native profit engine (True Profit, CLV, RFM). External tools feed sentiment + behavioral signals into CX Intelligence, scoring issues by profit impact."],
+];
+
+const moatItems=[
+  ["Insight > Hypothesis > Brief > Experiment Chain","Every experiment traces back to a data-backed insight. No orphan experiments - structurally enforced in the UI."],
+  ["True Profit Optimization","Revenue minus COGS, shipping, returns, ad spend, platform fees. CLV-weighted via Reveal RFM. Real bottom-line growth, not vanity ROAS."],
+  ["Messaging Kernel (Congruency)","Single messaging DNA across ad, landing page, email, survey, overlay. Prevents CAC-inflating mismatch."],
+  ["CX Intelligence > Experiment Loop","NPS by journey stage, review sentiment, CX issue categorization with profit-impact scoring - feeding the experiment builder."],
+  ["Market Intelligence","Competitor pricing, seasonality forecasting, whitespace analysis, weekly AI market summary - surfacing the single most important action."],
+  ["Action-First UX (Not Dashboard-First)","Default view = single most important action with progressive disclosure into evidence. Never shows dashboards requiring interpretation."],
+];
+const moatIcons=["#","$","~","*",">","!"];
+
+const scatterData=[
+  ["Nexus",92,90,22,"nexus"],["Triple Whale",55,60,14,"blue"],["Northbeam",15,70,11,"purple"],
+  ["Smartly.io",75,20,12,"orange"],["GoMarble",12,40,8,"pink"],["Omneky",55,18,10,"cyan"],
+  ["Hunch",65,12,10,"yellow"],["AdCreative.ai",35,12,8,"red"],["Motion",8,55,9,"teal"],
+  ["Foreplay",5,35,7,"rose"],["Prescient AI",8,45,8,"violet"],["Lifesight",10,48,8,"lime"],["Atria",8,40,7,"rose"],
+];
+
+const radarDims=["Data Unification","True Profit","Insight Generation","Hypothesis & Priority","Creative Lifecycle","Experiment Mgmt","CX / VoC Intel","Market Intel","Autonomous Exec"];
+const radarComps=[
+  ["Nexus","nexus",2.5,"",.15,[90,95,90,95,90,95,90,85,90]],
+  ["Triple Whale","blue",1.8,"4 2",.08,[85,15,40,10,45,25,10,15,40]],
+  ["Northbeam","purple",1.5,"4 2",.06,[40,10,30,5,50,5,0,0,10]],
+  ["Smartly.io","orange",1.5,"4 2",.06,[15,0,15,0,30,60,0,0,65]],
+  ["GoMarble","pink",1.2,"3 2",.04,[35,0,30,10,50,10,0,0,8]],
+  ["Omneky","cyan",1.2,"3 2",.04,[10,0,10,0,40,30,0,0,45]],
+  ["Hunch","yellow",1.2,"3 2",.04,[10,0,5,0,25,50,0,0,55]],
+  ["AdCreative.ai","red",1.2,"3 2",.04,[5,0,5,0,25,5,0,5,30]],
+  ["Motion","teal",1.5,"4 2",.06,[20,0,35,5,70,5,0,0,5]],
+  ["Foreplay","rose",1.2,"3 2",.04,[5,0,10,5,55,5,0,0,3]],
+  ["Prescient AI","violet",1.2,"3 2",.04,[30,0,25,5,5,5,0,15,5]],
+  ["Lifesight","lime",1.2,"3 2",.04,[30,0,25,5,5,5,0,10,8]],
+  ["Atria","rose",1.2,"3 2",.04,[5,0,15,5,60,5,10,0,5]],
+];
+
+const gapData=[
+  ["Knows what happened",85,10,"Attribution tools strong"],
+  ["Knows WHY",25,65,"AI insight generation"],
+  ["Knows what to DO",10,80,"Hypothesis + prioritization"],
+  ["Can EXECUTE it",30,60,"Creative gen + deploy"],
+  ["Measures TRUE PROFIT",10,85,"Reveal cost deduction + CLV"],
+  ["Connects CX to growth",0,90,"NPS + reviews to experiments"],
+  ["Prevents mismatch",0,90,"Messaging Kernel"],
+  ["Autonomous loop",5,85,"Self-optimizing system"],
+];
+
+const pitchCards=[
+  ["blue","TRIPLE WHALE USERS","Great attribution. Lacks True Profit, experiment management, CX intelligence. Nexus is the upgrade - not the replacement."],
+  ["orange","SMARTLY / HUNCH USERS","Produce creatives at scale. Lack intelligence to know WHAT to create and profit measurement. Nexus is the strategic brain."],
+  ["teal","MOTION / FOREPLAY USERS","See creative performance and competitor ads. Can't turn insights into hypotheses or measure profit. Nexus closes the loop."],
+  ["purple","NORTHBEAM USERS","Most accurate attribution - but $2,500+/mo with zero execution. Nexus serves $5M-$200M brands with execution built in."],
+];
+
+function App(){
+  const[view,setView]=React.useState("arch");
+  const[expCat,setExpCat]=React.useState(null);
+  const[anim,setAnim]=React.useState(false);
+  const[mode,setMode]=React.useState("dark");
+  const[hoverDot,setHoverDot]=React.useState(null);
+  const[hoverBar,setHoverBar]=React.useState(null);
+  // Radar: toggled competitors (set of names that are ON)
+  const[radarOn,setRadarOn]=React.useState(new Set(["Triple Whale","Northbeam","Smartly.io"]));
+
+  React.useEffect(()=>{setAnim(false);setTimeout(()=>setAnim(true),60);},[view]);
+  React.useEffect(()=>{document.body.style.background=TH[mode].bg;},[mode]);
+  const T=TH[mode];
+  const c=k=>T[k];
+
+  const toggleRadar=(name)=>{
+    setRadarOn(prev=>{const n=new Set(prev);if(n.has(name))n.delete(name);else n.add(name);return n;});
+  };
+  const allOn=()=>setRadarOn(new Set(radarComps.filter(([n])=>n!=="Nexus").map(([n])=>n)));
+  const allOff=()=>setRadarOn(new Set());
+
+  const tabs=[["arch","Orchestration Layer"],["moat","Nexus-Only Capabilities"],["map","Strategic Map"],["radar","All Competitors Radar"],["gap","Value Gap Analysis"]];
+  const ws={opacity:anim?1:0,transform:anim?"translateY(0)":"translateY(12px)",transition:"all 0.4s ease"};
+
+  // Scatter helpers
+  const sW=740,sH=420,sP={t:25,r:25,b:50,l:60};
+  const siw=sW-sP.l-sP.r,sih=sH-sP.t-sP.b;
+  const sx=v=>sP.l+(v/100)*siw, sy=v=>sP.t+((100-v)/100)*sih;
+
+  // Radar helpers
+  const rcx=300,rcy=220,rmx=175,rn=radarDims.length;
+  const ra=i=>(Math.PI*2*i/rn)-Math.PI/2;
+  const rp=(i,v)=>[rcx+Math.cos(ra(i))*(Math.max(v,2)/100)*rmx,rcy+Math.sin(ra(i))*(Math.max(v,2)/100)*rmx];
+  const rpoly=sc=>sc.map((v,i)=>rp(i,v).join(",")).join(" ");
+
+  return <div style={{background:c("bg"),minHeight:"100vh",color:c("text"),fontFamily:"'DM Sans',system-ui,sans-serif",padding:"28px 20px",transition:"background 0.3s,color 0.3s"}}>
+  <div style={{maxWidth:1080,margin:"0 auto"}}>
+
+  {/* Header */}
+  <div style={{marginBottom:28}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8,flexWrap:"wrap",gap:8}}>
+      <div style={{display:"flex",alignItems:"center",gap:8}}>
+        <div style={{width:8,height:8,borderRadius:"50%",background:c("nexus"),boxShadow:"0 0 12px "+c("nexus")}}/>
+        <span style={{fontSize:10,letterSpacing:3,textTransform:"uppercase",color:c("nexus"),fontWeight:700}}>Omniconvert Nexus - Competitive Intelligence</span>
+      </div>
+      <button onClick={()=>setMode(mode==="dark"?"light":"dark")} style={{display:"flex",alignItems:"center",gap:6,padding:"6px 14px",borderRadius:8,border:"1px solid "+c("border"),background:c("surface"),color:c("muted"),fontSize:11,fontWeight:600,cursor:"pointer",transition:"all 0.3s"}}>{mode==="dark"?"Light Mode":"Dark Mode"}</button>
+    </div>
+    <h1 style={{fontSize:28,fontWeight:800,margin:0,lineHeight:1.15}}>
+      <span style={{background:"linear-gradient(135deg,"+c("nexus")+","+c("gradEnd")+")",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>The Brain Your Tools Are Missing</span>
+    </h1>
+    <p style={{color:c("muted"),fontSize:12,marginTop:8,maxWidth:700,lineHeight:1.65}}>Nexus doesn't replace Triple Whale, Northbeam, or Smartly. It's the orchestration layer on top - turning their data into insights, insights into experiments, and experiments into profit. <b style={{color:c("text")}}>Keep your tools. Add the brain.</b></p>
+  </div>
+
+  {/* Nav */}
+  <div style={{display:"flex",gap:3,marginBottom:24,background:c("surface"),borderRadius:10,padding:3,border:"1px solid "+c("border"),flexWrap:"wrap",transition:"all 0.3s"}}>
+    {tabs.map(([id,lb])=><button key={id} onClick={()=>setView(id)} style={{padding:"8px 16px",borderRadius:7,border:"none",cursor:"pointer",fontSize:11,fontWeight:600,whiteSpace:"nowrap",background:view===id?c("nexus"):"transparent",color:view===id?c("btnText"):c("muted"),transition:"all 0.2s"}}>{lb}</button>)}
+  </div>
+
+  {/* ===== ARCH ===== */}
+  {view==="arch"&&<div style={ws}>
+    <div style={{background:"linear-gradient(135deg,"+c("nexus")+"12,"+c("nexus")+"06)",border:"2px solid "+c("nexus")+"40",borderRadius:14,padding:"18px 22px",marginBottom:10}}>
+      <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
+        <div style={{width:48,height:48,borderRadius:12,background:c("nexus"),display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,fontWeight:900,color:c("btnText"),flexShrink:0}}>N</div>
+        <div style={{flex:1,minWidth:250}}>
+          <div style={{fontSize:16,fontWeight:800,color:c("nexus")}}>NEXUS - The Orchestration Layer</div>
+          <div style={{fontSize:11,color:c("muted"),marginTop:3,lineHeight:1.55}}>Unifies data from your existing tools &rarr; AI generates insights &rarr; Prioritizes by profit impact &rarr; Creates experiments with messaging congruency &rarr; Deploys via Explore/Reveal &rarr; Measures True Profit &rarr; Loop</div>
+        </div>
+        <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>{["Senses","Brain","Strategist","Creator","Truth"].map(r=><span key={r} style={{padding:"3px 8px",borderRadius:5,background:c("nexus")+"18",color:c("nexus"),fontSize:9,fontWeight:700}}>{r}</span>)}</div>
+      </div>
+    </div>
+    <div style={{textAlign:"center",padding:"4px 0",color:c("nexus"),fontSize:14,letterSpacing:6}}>&#9662; &#9662; &#9662; &#9662; &#9662;</div>
+    <div style={{textAlign:"center",fontSize:9,color:c("muted"),marginBottom:10,letterSpacing:2,textTransform:"uppercase"}}>Integrates with &amp; orchestrates your existing tools</div>
+    <div style={{display:"flex",flexDirection:"column",gap:6}}>
+      {ecosystem.map(([catName,catCol,tools,nexusRole],ci)=>{const isE=expCat===ci;return <div key={ci} onClick={()=>setExpCat(isE?null:ci)} style={{background:c("surface"),borderRadius:12,overflow:"hidden",cursor:"pointer",border:"1px solid "+(isE?c(catCol)+"60":c("border")),transition:"all 0.25s"}}>
+        <div style={{display:"flex",alignItems:"center",gap:12,padding:"12px 16px"}}>
+          <div style={{width:4,height:36,borderRadius:2,background:c(catCol),flexShrink:0}}/>
+          <div style={{flex:1}}>
+            <div style={{fontSize:12,fontWeight:700}}>{catName}</div>
+            <div style={{display:"flex",gap:6,marginTop:6,flexWrap:"wrap"}}>{tools.map(([tn,td,tc],ti)=><span key={ti} style={{padding:"3px 9px",borderRadius:5,fontSize:10,fontWeight:600,background:tc==="nexus"?c("nexus")+"18":c("surfaceAlt"),color:tc==="nexus"?c("nexus"):c("text"),border:"1px solid "+(tc==="nexus"?c("nexus")+"40":c("border"))}}>{tn} <span style={{color:c("muted"),fontWeight:400}}>&middot; {td}</span></span>)}</div>
+          </div>
+          <div style={{color:c("muted"),fontSize:16,transition:"transform 0.2s",transform:isE?"rotate(180deg)":"rotate(0)"}}>&#9662;</div>
+        </div>
+        {isE&&<div style={{padding:"0 16px 14px 32px",borderTop:"1px solid "+c("border")}}><div style={{marginTop:10,display:"flex",alignItems:"flex-start",gap:10}}>
+          <div style={{width:22,height:22,borderRadius:6,background:c("nexus")+"20",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,color:c("nexus"),fontWeight:800,flexShrink:0,marginTop:1}}>N</div>
+          <div><div style={{fontSize:10,fontWeight:700,color:c("nexus"),marginBottom:2}}>WHAT NEXUS ADDS ON TOP</div><div style={{fontSize:11,color:c("text"),lineHeight:1.6}}>{nexusRole}</div></div>
+        </div></div>}
+      </div>;})}
+    </div>
+    <div style={{marginTop:16,background:c("surfaceAlt"),borderRadius:10,padding:"14px 18px",border:"1px solid "+c("border")}}>
+      <div style={{fontSize:11,fontWeight:700,color:c("nexus"),marginBottom:5}}>THE PITCH TO A TRIPLE WHALE USER</div>
+      <div style={{fontSize:12,color:c("text"),lineHeight:1.65}}>"You love Triple Whale's attribution? <b>Keep it.</b> Nexus ingests that data and adds what Triple Whale can't: <span style={{color:c("nexus")}}>True Profit tracking</span> (your ROAS means nothing without COGS), <span style={{color:c("nexus")}}>AI-generated hypotheses</span> from your customer reviews and NPS, <span style={{color:c("nexus")}}>creative briefs</span> your team can execute, and <span style={{color:c("nexus")}}>experiment orchestration</span> that turns insights into deployed campaigns. Triple Whale tells you where your money went. <b>Nexus tells you how to make more of it.</b>"</div>
+    </div>
+  </div>}
+
+  {/* ===== MOAT ===== */}
+  {view==="moat"&&<div style={ws}>
+    <div style={{background:c("surface"),borderRadius:14,padding:20,border:"1px solid "+c("border")}}>
+      <h2 style={{fontSize:15,fontWeight:700,margin:"0 0 3px 0"}}>Capabilities No Other Tool Provides</h2>
+      <p style={{color:c("muted"),fontSize:11,margin:"0 0 20px 0"}}>Entire capability categories missing from every competitor and tool combination.</p>
+      <div style={{display:"flex",flexDirection:"column",gap:8}}>
+        {moatItems.map(([name,desc],i)=><div key={i} style={{display:"flex",gap:14,padding:"14px 16px",borderRadius:10,background:"linear-gradient(90deg,"+c("nexus")+"08,transparent)",border:"1px solid "+c("nexus")+"18",alignItems:"center"}}>
+          <div style={{width:36,height:36,borderRadius:8,background:c("nexus")+"15",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,color:c("nexus"),fontWeight:800,flexShrink:0}}>{moatIcons[i]}</div>
+          <div style={{flex:1}}><div style={{fontSize:13,fontWeight:700,color:c("nexus"),marginBottom:3}}>{name}</div><div style={{fontSize:11,color:c("muted"),lineHeight:1.55}}>{desc}</div></div>
+          <div style={{padding:"4px 10px",borderRadius:6,background:c("nexus")+"10",border:"1px solid "+c("nexus")+"22",color:c("nexus"),fontSize:9,fontWeight:700,whiteSpace:"nowrap",flexShrink:0}}>ZERO COMPETITORS</div>
+        </div>)}
+      </div>
+      <div style={{marginTop:20,display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:8}}>
+        {pitchCards.map(([col,label,text],i)=><div key={i} style={{background:c("bg"),borderRadius:8,padding:"12px 14px",border:"1px solid "+c("border")}}><div style={{fontSize:10,fontWeight:700,color:c(col),marginBottom:4}}>{label}</div><div style={{fontSize:11,color:c("muted"),lineHeight:1.55}}>{text}</div></div>)}
+      </div>
+    </div>
+  </div>}
+
+  {/* ===== MAP ===== */}
+  {view==="map"&&<div style={ws}>
+    <div style={{background:c("surface"),borderRadius:14,padding:20,border:"1px solid "+c("border")}}>
+      <h2 style={{fontSize:15,fontWeight:700,margin:"0 0 3px 0"}}>Intelligence x Execution Matrix</h2>
+      <p style={{color:c("muted"),fontSize:11,margin:"0 0 16px 0"}}>How deeply each tool understands your business (Y) vs. how much it can act (X). Bubble size = feature coverage. <span style={{color:c("nexus")}}>Nexus is alone in the top-right.</span></p>
+      <svg viewBox={"0 0 "+sW+" "+sH} style={{width:"100%",height:"auto"}}>
+        <rect x={0} y={0} width={sW} height={sH} fill={c("surface")} rx={8}/>
+        {[0,25,50,75,100].map(v=><g key={v}>
+          <line x1={sP.l} y1={sy(v)} x2={sW-sP.r} y2={sy(v)} stroke={c("border")} strokeDasharray="3 3"/>
+          <line x1={sx(v)} y1={sP.t} x2={sx(v)} y2={sH-sP.b} stroke={c("border")} strokeDasharray="3 3"/>
+          <text x={sP.l-8} y={sy(v)+4} fill={c("dim")} fontSize={9} textAnchor="end">{v}</text>
+          <text x={sx(v)} y={sH-sP.b+16} fill={c("dim")} fontSize={9} textAnchor="middle">{v}</text>
+        </g>)}
+        <rect x={sx(50)} y={sP.t} width={siw/2} height={sih/2} fill={c("nexus")} fillOpacity={0.04} rx={4}/>
+        <line x1={sx(50)} y1={sP.t} x2={sx(50)} y2={sH-sP.b} stroke={c("border")} strokeWidth={1} opacity={0.5}/>
+        <line x1={sP.l} y1={sy(50)} x2={sW-sP.r} y2={sy(50)} stroke={c("border")} strokeWidth={1} opacity={0.5}/>
+        <text x={sx(25)} y={sy(75)} fill={c("dim")} fontSize={8} textAnchor="middle" fontWeight={600}>POINT TOOLS</text>
+        <text x={sx(75)} y={sy(75)} fill={c("nexus")} fontSize={8} textAnchor="middle" fontWeight={700} opacity={0.7}>ORCHESTRATION</text>
+        <text x={sx(25)} y={sy(25)} fill={c("dim")} fontSize={8} textAnchor="middle" fontWeight={600}>DASHBOARDS</text>
+        <text x={sx(75)} y={sy(25)} fill={c("dim")} fontSize={8} textAnchor="middle" fontWeight={600}>EXECUTION BOTS</text>
+        <text x={sW/2} y={sH-5} fill={c("muted")} fontSize={10} textAnchor="middle" fontWeight={600} letterSpacing={2}>EXECUTION POWER &rarr;</text>
+        <text x={14} y={sH/2} fill={c("muted")} fontSize={10} textAnchor="middle" fontWeight={600} letterSpacing={2} transform={"rotate(-90,14,"+(sH/2)+")"}> INTELLIGENCE DEPTH &rarr;</text>
+        {scatterData.map(([nm,ex,intel,r,col],i)=>{
+          const isN=nm==="Nexus";const isH=hoverDot===i;
+          return <g key={i} onMouseEnter={()=>setHoverDot(i)} onMouseLeave={()=>setHoverDot(null)} className="dot">
+            {isN&&<circle cx={sx(ex)} cy={sy(intel)} r={r+6} fill={c("nexus")} opacity={0.12}/>}
+            <circle cx={sx(ex)} cy={sy(intel)} r={isH?r+3:r} fill={c(col)} opacity={isN?0.9:0.6} stroke={isN?c("nexus"):"none"} strokeWidth={isN?2.5:0}/>
+            <text x={sx(ex)} y={sy(intel)-r-5} fill={isH?c("text"):isN?c("nexus"):c("muted")} fontSize={isN?11:9} textAnchor="middle" fontWeight={isN?800:500}>{nm}</text>
+            {isH&&<g><rect x={sx(ex)+r+8} y={sy(intel)-28} width={130} height={48} fill={c("bg")} stroke={c("border")} rx={6}/>
+              <text x={sx(ex)+r+16} y={sy(intel)-12} fill={c(col)} fontSize={11} fontWeight={700}>{nm}</text>
+              <text x={sx(ex)+r+16} y={sy(intel)+2} fill={c("muted")} fontSize={10}>Intel: {intel} Exec: {ex}</text>
+              <text x={sx(ex)+r+16} y={sy(intel)+14} fill={c("muted")} fontSize={10}>Coverage: {Math.round(r/22*85)}%</text>
+            </g>}
+          </g>;})}
+      </svg>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:6,marginTop:12}}>
+        {[["Bottom-Left","Point tools","Narrow analytics, no execution","Foreplay, Prescient, Lifesight","muted"],["Top-Left","Dashboards","Data-rich, action-poor","Triple Whale, Northbeam, Motion","blue"],["Bottom-Right","Execution bots","Deploy but don't think","Hunch, AdCreative, Omneky","orange"],["Top-Right","Orchestration","Intelligence + full execution","Nexus (alone)","nexus"]].map(([z,lb,d,ex,col],i)=><div key={i} style={{background:c("bg"),borderRadius:7,padding:"10px 11px",border:"1px solid "+(i===3?c("nexus")+"40":c("border"))}}><div style={{fontSize:9,fontWeight:700,color:c(col),letterSpacing:0.5,textTransform:"uppercase"}}>{z}: {lb}</div><div style={{fontSize:10,color:c("muted"),marginTop:2}}>{d}</div><div style={{fontSize:9,color:c("dim"),marginTop:3,fontStyle:"italic"}}>{ex}</div></div>)}
+      </div>
+    </div>
+  </div>}
+
+  {/* ===== RADAR — left panel toggles + always-on Nexus ===== */}
+  {view==="radar"&&<div style={ws}>
+    <div style={{background:c("surface"),borderRadius:14,padding:20,border:"1px solid "+c("border")}}>
+      <h2 style={{fontSize:15,fontWeight:700,margin:"0 0 3px 0"}}>Capability Radar - All Competitors</h2>
+      <p style={{color:c("muted"),fontSize:11,margin:"0 0 16px 0"}}>9 capability areas scored 0-100. Toggle competitors on/off. <span style={{color:c("nexus")}}>Nexus (green) stays always visible as baseline.</span></p>
+      
+      <div style={{display:"flex",gap:16,alignItems:"flex-start"}}>
+        {/* LEFT: Toggle panel */}
+        <div style={{width:190,flexShrink:0}}>
+          {/* Nexus — always on, not toggleable */}
+          <div style={{display:"flex",alignItems:"center",gap:8,padding:"7px 10px",borderRadius:8,marginBottom:6,background:c("nexus")+"12",border:"1px solid "+c("nexus")+"30"}}>
+            <div style={{width:12,height:12,borderRadius:3,background:c("nexus"),border:"2px solid "+c("nexus")}}/>
+            <span style={{fontSize:11,fontWeight:700,color:c("nexus")}}>Nexus</span>
+            <span style={{marginLeft:"auto",fontSize:8,color:c("nexus"),fontWeight:600,textTransform:"uppercase",letterSpacing:1}}>Always on</span>
+          </div>
+          
+          {/* All / None */}
+          <div style={{display:"flex",gap:4,marginBottom:8}}>
+            <button onClick={allOn} style={{flex:1,padding:"4px 0",borderRadius:5,border:"1px solid "+c("border"),background:c("surfaceAlt"),color:c("muted"),fontSize:9,fontWeight:600,cursor:"pointer"}}>All on</button>
+            <button onClick={allOff} style={{flex:1,padding:"4px 0",borderRadius:5,border:"1px solid "+c("border"),background:c("surfaceAlt"),color:c("muted"),fontSize:9,fontWeight:600,cursor:"pointer"}}>All off</button>
+          </div>
+          
+          {/* Competitor toggles */}
+          <div style={{display:"flex",flexDirection:"column",gap:2}}>
+            {radarComps.filter(([n])=>n!=="Nexus").map(([nm,col],i)=>{
+              const isOn=radarOn.has(nm);
+              return <div key={i} onClick={()=>toggleRadar(nm)} style={{
+                display:"flex",alignItems:"center",gap:8,padding:"6px 10px",borderRadius:7,cursor:"pointer",
+                background:isOn?c(col)+"10":"transparent",
+                border:"1px solid "+(isOn?c(col)+"30":"transparent"),
+                transition:"all 0.2s",
+                opacity:isOn?1:0.5,
+              }}>
+                <div style={{
+                  width:14,height:14,borderRadius:3,flexShrink:0,
+                  border:"2px solid "+(isOn?c(col):c("dim")),
+                  background:isOn?c(col):"transparent",
+                  display:"flex",alignItems:"center",justifyContent:"center",
+                  transition:"all 0.2s",
+                }}>
+                  {isOn&&<svg width={8} height={8} viewBox="0 0 10 10"><path d="M2 5L4.5 7.5L8 3" stroke={mode==="dark"?"#0a0d17":"#fff"} strokeWidth={2} fill="none" strokeLinecap="round"/></svg>}
+                </div>
+                <span style={{fontSize:10,fontWeight:isOn?600:400,color:isOn?c("text"):c("muted"),transition:"all 0.2s"}}>{nm}</span>
+              </div>;
+            })}
+          </div>
+        </div>
+
+        {/* RIGHT: Radar SVG */}
+        <div style={{flex:1,minWidth:0}}>
+          <svg viewBox="0 0 600 460" style={{width:"100%",height:"auto"}}>
+            <rect width={600} height={460} fill={c("surface")} rx={8}/>
+            {/* Grid rings */}
+            {[25,50,75,100].map(v=><polygon key={v} points={radarDims.map((_,i)=>rp(i,v).join(",")).join(" ")} fill="none" stroke={c("border")} strokeDasharray="3 3"/>)}
+            {/* Axis lines + labels */}
+            {radarDims.map((d,i)=>{
+              const[lx,ly]=rp(i,120);
+              return <g key={i}>
+                <line x1={rcx} y1={rcy} x2={rp(i,100)[0]} y2={rp(i,100)[1]} stroke={c("border")} strokeWidth={0.5}/>
+                <text x={lx} y={ly} fill={c("text")} fontSize={9} fontWeight={600} textAnchor="middle" dominantBaseline="middle">{d}</text>
+              </g>;
+            })}
+            {/* Scale labels */}
+            {[25,50,75,100].map(v=><text key={v} x={rcx+4} y={rcy-v/100*rmx-2} fill={c("dim")} fontSize={7}>{v}</text>)}
+            
+            {/* Competitor polygons — only if toggled ON */}
+            {radarComps.filter(([nm])=>nm!=="Nexus").map(([nm,col,w,dash,op,sc],ci)=>{
+              const isOn=radarOn.has(nm);
+              return <polygon key={ci} points={rpoly(sc)}
+                fill={c(col)} fillOpacity={isOn?op+0.04:0}
+                stroke={c(col)} strokeWidth={isOn?w:0}
+                strokeDasharray={dash}
+                opacity={isOn?0.85:0}
+                style={{transition:"all 0.4s ease"}}/>;
+            })}
+            
+            {/* Nexus polygon — ALWAYS ON, always on top */}
+            {(()=>{const[,,w,,,sc]=radarComps[0];return <g>
+              <polygon points={rpoly(sc)} fill={c("nexus")} fillOpacity={0.1} stroke={c("nexus")} strokeWidth={2.5} opacity={1}/>
+              {sc.map((v,i)=><circle key={i} cx={rp(i,v)[0]} cy={rp(i,v)[1]} r={4} fill={c("nexus")} stroke={c("surface")} strokeWidth={1.5}/>)}
+            </g>;})()}
+            
+            {/* Dots for toggled-on competitors */}
+            {radarComps.filter(([nm])=>nm!=="Nexus"&&radarOn.has(nm)).map(([nm,col,,,, sc],ci)=>
+              <g key={ci} style={{transition:"opacity 0.4s",opacity:1}}>
+                {sc.map((v,i)=>v>0?<circle key={i} cx={rp(i,v)[0]} cy={rp(i,v)[1]} r={3} fill={c(col)} stroke={c("surface")} strokeWidth={1} opacity={0.8}/>:null)}
+              </g>
+            )}
+          </svg>
+        </div>
+      </div>
+      
+      {/* Insight box below */}
+      <div style={{marginTop:16,background:c("nexus")+"08",border:"1px solid "+c("nexus")+"22",borderRadius:10,padding:"12px 16px"}}>
+        <div style={{fontSize:10,fontWeight:700,color:c("nexus"),marginBottom:4}}>WHAT THIS SHOWS</div>
+        <div style={{fontSize:12,color:c("text"),lineHeight:1.65}}>Every competitor forms a narrow spike - strong in 1-2 areas, near-zero in the rest. Toggle them on individually against Nexus's green polygon to see the contrast. <b>Triple Whale</b> spikes on Data + Creative. <b>Smartly/Hunch</b> spike on Execution. <b>Motion</b> spikes on Creative Lifecycle. <span style={{color:c("nexus")}}>Only Nexus fills the entire polygon - no dimension below 85.</span></div>
+      </div>
+    </div>
+  </div>}
+
+  {/* ===== GAP ===== */}
+  {view==="gap"&&<div style={ws}>
+    <div style={{background:c("surface"),borderRadius:14,padding:20,border:"1px solid "+c("border")}}>
+      <h2 style={{fontSize:15,fontWeight:700,margin:"0 0 3px 0"}}>The Value Gap: What Your Tools Do vs. What You Need</h2>
+      <p style={{color:c("muted"),fontSize:11,margin:"0 0 16px 0"}}>Blue = current stack. Green = what Nexus adds on top.</p>
+      <div style={{display:"flex",gap:12,marginBottom:14}}>
+        <span style={{display:"flex",alignItems:"center",gap:6,fontSize:11,fontWeight:600}}><span style={{width:12,height:12,background:c("blue"),display:"inline-block",borderRadius:3}}/><span style={{color:c("muted")}}>Existing tools</span></span>
+        <span style={{display:"flex",alignItems:"center",gap:6,fontSize:11,fontWeight:600}}><span style={{width:12,height:12,background:c("nexus"),display:"inline-block",borderRadius:3}}/><span style={{color:c("nexus")}}>Nexus adds</span></span>
+      </div>
+      <div>{gapData.map(([area,ex,adds,label],i)=>{
+        const isH=hoverBar===i;
+        return <div key={i} onMouseEnter={()=>setHoverBar(i)} onMouseLeave={()=>setHoverBar(null)} style={{display:"flex",alignItems:"center",gap:10,padding:"6px 0",borderRadius:6,position:"relative"}}>
+          <div style={{width:155,fontSize:11,fontWeight:600,color:c("text"),textAlign:"right",flexShrink:0}}>{area}</div>
+          <div style={{flex:1,display:"flex",height:26,borderRadius:4,overflow:"hidden",background:c("bg"),border:"1px solid "+c("border")}}>
+            <div style={{width:ex+"%",background:c("blue"),opacity:0.7,transition:"width 0.6s"}}/>
+            <div style={{width:adds+"%",background:c("nexus"),opacity:0.85,transition:"width 0.6s",borderRadius:"0 4px 4px 0"}}/>
+          </div>
+          <div style={{width:36,fontSize:10,color:c("muted"),textAlign:"right",flexShrink:0}}>{ex+adds}</div>
+          {isH&&<div style={{position:"absolute",right:50,top:-24,background:c("bg"),border:"1px solid "+c("border"),borderRadius:6,padding:"4px 10px",fontSize:10,color:c("muted"),zIndex:10,whiteSpace:"nowrap"}}>{label}</div>}
+        </div>;})}
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:8,marginTop:20}}>
+        <div style={{background:c("bg"),borderRadius:8,padding:12,border:"1px solid "+c("nexus")+"25"}}><div style={{fontSize:30,fontWeight:800,color:c("nexus")}}>3</div><div style={{fontSize:10,fontWeight:700,color:c("nexus"),marginBottom:2}}>ZERO-COVERAGE GAPS</div><div style={{fontSize:10,color:c("muted"),lineHeight:1.4}}>True Profit, CX-to-growth, and messaging congruency have <b>0%</b> coverage in any tool</div></div>
+        <div style={{background:c("bg"),borderRadius:8,padding:12,border:"1px solid "+c("border")}}><div style={{fontSize:30,fontWeight:800,color:c("blue")}}>85%</div><div style={{fontSize:10,fontWeight:700,color:c("blue"),marginBottom:2}}>ATTRIBUTION IS SOLVED</div><div style={{fontSize:10,color:c("muted"),lineHeight:1.4}}>Triple Whale / Northbeam handle this - Nexus builds on top</div></div>
+        <div style={{background:c("bg"),borderRadius:8,padding:12,border:"1px solid "+c("border")}}><div style={{fontSize:30,fontWeight:800,color:c("text")}}>5 to 90</div><div style={{fontSize:10,fontWeight:700,color:c("text"),marginBottom:2}}>BIGGEST JUMP</div><div style={{fontSize:10,color:c("muted"),lineHeight:1.4}}>Autonomous closed-loop: from ~5% manual to ~90% Nexus-orchestrated</div></div>
+      </div>
+    </div>
+  </div>}
+
+  {/* Footer */}
+  <div style={{marginTop:24,textAlign:"center",color:c("dim"),fontSize:10,lineHeight:1.5}}>
+    Omniconvert Nexus - Competitive Intelligence &middot; Integrates with Triple Whale, Northbeam, Klaviyo, Smartly - orchestrates, not competes.<br/>
+    Scores from 60-feature matrix (G2, Capterra, product docs). Nexus = planned MVP. Competitors = current. Mar 2026.<br/>
+    <span style={{color:c("muted")}}>CONFIDENTIAL - Omniconvert internal use only</span>
+  </div>
+  </div></div>;
+}
+ReactDOM.render(React.createElement(App),document.getElementById("root"));
+</script>
+</body>
+</html>
